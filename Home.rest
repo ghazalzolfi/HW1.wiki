@@ -1,18 +1,21 @@
 موضوع انتخابی من برای این تمرین، وسایل نقلیه است. با تعریف کلاس وسایل نقلیه که یک "کلاس انتزاعی" است، شروع کردم. در کلاس وسایل نقلیه با به‌کار گیری مفهوم "پلی‌مورفیسم" دو متود استارت و استاپ را در کلاس مادر تعریف کردم. کلاس‌های فرزند موتور، ماشین، هواپیما، وانت و کشتی از کلاس مادر وسایل نقلیه "ارث‌بری" می‌کنند. هم‌چنین برای فرا خوانی متودهای استارت و استاپ آن‌ها را در کلاس‌های فرزند "بازخوانی" کرده و برای هرکدام از آنها این متود خروجی متفاوتی دارد.
 
-vehicle class: #polymorphism (defining methods in parent class)
+vehicle class:
+ #polymorphism (defining methods in parent class)
 def start(self):
     pass
 def stop(self):
     pass
 
-car class: #polymorphism (defining methods in child class)
+car class:
+ #polymorphism (defining methods in child class)
 def start(self):
     print("Insert key, turn ignition, and press gas pedal to start.")
 def stop(self):
     print("Put car in park, turn off ignition, and remove key.")
 
-motorcycle class: #polymorphism (defining methods in child class)
+motorcycle class:
+ #polymorphism (defining methods in child class)
 def start(self):
     print("Turn on the ignition and press the starter button.")
 def stop(self):
@@ -20,7 +23,8 @@ def stop(self):
 
 با تعریف کلاس موتور و استفاده از آن در کلاس‌های موتور و ماشین از مفهوم "کامپوزیشن" استفاده کردم. این رابطه برای موتور ماشین و خود کلاس ماشین به این صورت است که با تعریف کلاس ماشین، موتور آن را هم به عنوان ورودی دریافت می‌کنیم. و دو متود استارت موتور در کلاس ماشین زمانی که ماشین استارت می‌خورد، متود استارت موتور ماشین نیز فراخوانی می‌شود.
 
-car class: #composition (using method of engine class)
+car class:
+ #composition (using method of engine class)
 def start_engine(self):
     self.engine.start()
     print(f"Your {self} is ready to go!")
@@ -55,7 +59,8 @@ def cancel_rental(self):
 
 در کلاس هواپیما با تعریف متغیر پسنجر کپسیتی به صورت پروتکتد با به کار بردن مفهوم "انکپسولیشن"، برای استفاده از این متغیر از متود گت پسنجر کپسیتی استفاده کردم.
 
-plane class: #Encapsulation
+plane class:
+ #Encapsulation
 def get_passenger_capcity(self):
     return self._passenger_capacity
 
@@ -64,7 +69,8 @@ def get_available_seats(self, plane: Plane):
     available_seats_num = plane.get_passenger_capcity() - len(self.list_passengers)
     print(f"There are {available_seats_num} empty seats!")
 
-passenger class: #Encapsulation
+passenger class:
+ #Encapsulation
 def get_name(self):
     return self._name
 
@@ -84,7 +90,8 @@ def calculate_wing_loading(self):
 
 در کلاس ایرلاین برای متود اضافه و حذف کردن پرواز، در کلاس شرکت هواپیمایی برای اضافه یا حذف کردن هواپیما و در کلاس فلایت برای اضافه و یا حذف کردن مسافر به حالتی مشابه هم عمل می‌کنیم. برای مثال، به این صورت:
 
-flight class: #aggregation (using method of passenger class)
+flight class:
+ #aggregation (using method of passenger class)
 def add_passengers(self, passenger: Passenger):
     self.list_passengers.append(passenger)
     passenger.send_email()
