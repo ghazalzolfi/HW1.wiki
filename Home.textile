@@ -50,7 +50,8 @@ def remove_car(self, car_model):
 
 در کلاس رنتال برای اجاره دادن ماشین‌ها می دانیم که هرقرار دادی برای اجاره یک مشتری و یک ماشین برای اجاره دادن را شامل می‌شود.
 
-rental class: #aggregation and composition (using customer and car class attributes)
+rental class:
+ #aggregation and composition (using customer and car class attributes)
 def extend_rental(self, new_return_date):
     self.return_date = new_return_date
     print(f"The rental for {self.car.model}extended for {self.customer.name} : {self.customer.customer_ID}!")
@@ -84,7 +85,8 @@ def __find_passenger(self, passenger_name):
 
 در کلاس هواپیما با استفاده از مفهوم "اگریگیشن" از کلاس بال استفاده کردیم. و برای محاسبه‌ی لود بال هواپیما از متود محاسبه‌ی مساحت بهره بردیم.
 
-plane class: #aggregation (using a method of wing class)
+plane class:
+ #aggregation (using a method of wing class)
 def calculate_wing_loading(self):
     return self.weight / self.wing.calculate_surface_area()
 
